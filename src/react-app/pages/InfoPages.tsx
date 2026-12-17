@@ -75,7 +75,7 @@ export function PanduanPenggunaan() {
             'Forum: Diskusikan berbagai topik dengan siswa lain',
             'Album Kegiatan: Lihat foto dan video kegiatan sekolah',
             'Struktur Organisasi: Kenali pengurus OSIS',
-            'Ruang Pribadi: Laporkan bullying dengan aman dan rahasia',
+            'Spentuba Safevoice: Laporkan bullying dengan aman dan rahasia',
           ],
         },
         {
@@ -91,7 +91,7 @@ export function PanduanPenggunaan() {
         },
         {
           heading: 'Privasi dan Keamanan',
-          content: 'Data Anda dilindungi dengan baik. Fitur Ruang Pribadi menjamin kerahasiaan identitas pelapor bullying. Kami tidak akan membagikan identitas Anda tanpa izin kecuali dalam kasus berbahaya.',
+          content: 'Data Anda dilindungi dengan baik. Fitur Spentuba Safevoice menjamin kerahasiaan identitas pelapor bullying. Kami tidak akan membagikan identitas Anda tanpa izin kecuali dalam kasus berbahaya.',
         },
         {
           heading: 'Pertanyaan?',
@@ -118,7 +118,7 @@ export function FAQ() {
         },
         {
           heading: 'Bagaimana cara melaporkan bullying?',
-          content: 'Buka menu "Ruang Pribadi" dan isi formulir laporan. Laporan Anda akan dikirim langsung ke BK dan Kepala Sekolah dengan identitas terlindungi.',
+          content: 'Buka menu "Spentuba Safevoice" dan isi formulir laporan. Laporan Anda akan dikirim langsung ke BK dan Kepala Sekolah dengan identitas terlindungi.',
         },
         {
           heading: 'Bisakah saya mengirim apresiasi secara anonim?',
@@ -130,7 +130,7 @@ export function FAQ() {
         },
         {
           heading: 'Apakah portal ini aman?',
-          content: 'Ya! Portal dilengkapi dengan sistem keamanan dan privasi yang menjaga data Anda. Khusus untuk Ruang Pribadi, identitas pelapor dijaga dengan ketat.',
+          content: 'Ya! Portal dilengkapi dengan sistem keamanan dan privasi yang menjaga data Anda. Khusus untuk Spentuba Safevoice, identitas pelapor dijaga dengan ketat.',
         },
       ]}
     />

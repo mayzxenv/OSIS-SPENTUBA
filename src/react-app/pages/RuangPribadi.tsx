@@ -136,13 +136,13 @@ export default function RuangPribadi() {
   };
 
   return (
-    <div className="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 pt-20">
+    <div className="min-h-screen bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <Navbar />
 
       <div className="relative overflow-hidden">
-        <div className="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,_rgba(244,63,94,0.12),_transparent_28%),radial-gradient(circle_at_top_right,_rgba(236,72,153,0.12),_transparent_34%),linear-gradient(to_bottom,_#fff7fb,_#ffffff_45%,_#f8fafc)]" />
+        <div className="manga-private-background absolute inset-0 -z-10" />
 
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+        <div className="mx-auto max-w-5xl px-4 pb-10 pt-3 sm:px-6 sm:pb-12 lg:px-8">
           <div className="mb-10">
             <Link to="/" className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-sm font-medium text-slate-600 shadow-sm backdrop-blur hover:text-rose-600">
               <ArrowLeft className="w-5 h-5" />
@@ -161,7 +161,7 @@ export default function RuangPribadi() {
                   </span>
                 </h1>
                 <p className="mt-4 max-w-2xl text-base md:text-lg text-slate-600">
-                  Ruang pribadi untuk curhat, laporan pelanggaran, dan laporan bullying. Setiap laporan dibaca serius, dijaga kerahasiaannya, dan diteruskan ke pihak sekolah.
+                  Spentuba Safevoice untuk curhat, laporan pelanggaran, dan laporan bullying. Setiap laporan dibaca serius, dijaga kerahasiaannya, dan diteruskan ke pihak sekolah.
                 </p>
                 <p className="mt-3 max-w-2xl text-sm md:text-base text-slate-500">
                   Tambahkan nomor telfon agar kami bisa berkomunikasi tentang kasus ini, nomor tidak akan tersebar.
@@ -170,37 +170,7 @@ export default function RuangPribadi() {
 
               <div className="rounded-[2rem] border border-rose-200 bg-white p-6 shadow-[0_18px_60px_rgba(244,63,94,0.10)]">
                 <div className="mx-auto flex h-32 w-32 items-center justify-center rounded-[2rem] bg-gradient-to-br from-rose-500 via-pink-500 to-fuchsia-500 text-white shadow-lg shadow-rose-500/30">
-                  <svg viewBox="0 0 96 96" className="h-20 w-20" aria-hidden="true" fill="none">
-                    <circle cx="35" cy="30" r="10" fill="currentColor" opacity="0.95" />
-                    <circle cx="61" cy="30" r="10" fill="currentColor" opacity="0.95" />
-                    <path
-                      d="M22 70c0-10 8-18 18-18h16c10 0 18 8 18 18"
-                      stroke="currentColor"
-                      strokeWidth="8"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M28 42c4 4 7 7 12 7s8-3 12-7"
-                      stroke="currentColor"
-                      strokeWidth="6"
-                      strokeLinecap="round"
-                      opacity="0.9"
-                    />
-                    <path
-                      d="M56 42c4 4 7 7 12 7s8-3 12-7"
-                      stroke="currentColor"
-                      strokeWidth="6"
-                      strokeLinecap="round"
-                      opacity="0.9"
-                    />
-                    <path
-                      d="M41 56l7 7 7-7"
-                      stroke="#fff"
-                      strokeWidth="5"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
+                  <Heart className="h-16 w-16" aria-hidden="true" />
                 </div>
                 <div className="mt-5 text-center">
                   <p className="text-lg font-black text-slate-900">Anda tidak sendirian</p>
@@ -212,10 +182,10 @@ export default function RuangPribadi() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            <div className="lg:col-span-1 space-y-6">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+            <div className="order-2 space-y-6 lg:col-start-3 lg:col-span-1 lg:row-start-1 lg:order-2">
               <div className="rounded-3xl border border-violet-200 bg-violet-50 p-6 shadow-sm">
-                <h3 className="mb-4 text-lg font-bold text-slate-900">Kategori Ruang Pribadi</h3>
+                <h3 className="mb-4 text-lg font-bold text-slate-900">Kategori Spentuba Safevoice</h3>
                 <div className="space-y-3">
                   {reportCategories.map((category) => (
                     <div key={category.value} className="rounded-2xl border border-violet-200 bg-white p-4">
@@ -251,9 +221,9 @@ export default function RuangPribadi() {
               </div>
             </div>
 
-            <div className="lg:col-span-2">
+            <div className="order-1 lg:col-span-2 lg:col-start-1 lg:row-start-1 lg:order-1">
               <div className="rounded-[2rem] border border-slate-200 bg-white p-6 sm:p-8 shadow-[0_18px_60px_rgba(15,23,42,0.08)]">
-                <h2 className="text-2xl font-black text-slate-900 mb-6">Kirim Laporan Ruang Pribadi</h2>
+                <h2 className="text-2xl font-black text-slate-900 mb-6">Kirim Laporan Spentuba Safevoice</h2>
 
                 {submitted && (
                   <div className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">

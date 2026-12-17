@@ -865,7 +865,7 @@ export default function AdminPanel() {
               <div className="bg-white rounded-xl p-6 shadow-lg">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-gray-600 text-sm font-medium">Laporan Ruang Pribadi</p>
+                    <p className="text-gray-600 text-sm font-medium">Laporan Spentuba Safevoice</p>
                     <p className="text-3xl font-bold text-gray-800 mt-2">{stats.bullyingReports}</p>
                   </div>
                   <AlertCircle className="w-12 h-12 text-red-500 opacity-20" />
@@ -943,7 +943,7 @@ export default function AdminPanel() {
                     <li>✓ Lihat statistik portal</li>
                     <li>✓ Kelola album kegiatan (tambah, edit, hapus foto)</li>
                     <li>✓ Hapus apresiasi, ide, forum</li>
-                    <li>✓ Lihat laporan ruang pribadi per kategori</li>
+                    <li>✓ Lihat laporan Spentuba Safevoice per kategori</li>
                     <li>✓ Monitor pengunjung (akan ditambahkan)</li>
                   </ul>
                 </div>
@@ -1541,11 +1541,11 @@ export default function AdminPanel() {
         {/* Reports Tab */}
         {activeTab === 'reports' && (
           <div className="bg-white rounded-xl p-6 shadow-lg">
-            <h2 className="text-2xl font-bold mb-6">Laporan Ruang Pribadi</h2>
+            <h2 className="text-2xl font-bold mb-6">Laporan Spentuba Safevoice</h2>
             {loadingAdminContent ? (
               <p className="text-gray-600">Memuat laporan...</p>
             ) : reportsList.length === 0 ? (
-              <p className="text-gray-600">Belum ada laporan ruang pribadi. Semua laporan masuk akan muncul di sini.</p>
+              <p className="text-gray-600">Belum ada laporan Spentuba Safevoice. Semua laporan masuk akan muncul di sini.</p>
             ) : (
               <div className="space-y-8">
                 {reportCategoryOrder.map((category) => {

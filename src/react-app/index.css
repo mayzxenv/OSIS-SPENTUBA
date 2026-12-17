@@ -239,3 +239,230 @@
     border-radius: 1rem !important;
   }
 }
+
+@layer base {
+  body {
+    font-family: 'Comic Neue', 'Inter', system-ui, sans-serif;
+    font-weight: 600;
+    background-color: #f5eedf;
+    background-image:
+      radial-gradient(circle, rgb(31 28 25 / 10%) 0.8px, transparent 0.9px),
+      linear-gradient(135deg, rgb(255 255 255 / 55%), transparent 58%);
+    background-size: 8px 8px, auto;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: 'Bangers', 'Space Grotesk', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.035em;
+  }
+
+  html.dark body {
+    background-color: #17191d;
+    background-image:
+      radial-gradient(circle, rgb(255 255 255 / 9%) 0.8px, transparent 0.9px),
+      linear-gradient(135deg, rgb(255 255 255 / 3%), transparent 58%);
+    background-size: 8px 8px, auto;
+  }
+}
+
+.manga-world {
+  --manga-ink: #211d1a;
+  --manga-paper: #fffaf0;
+  --manga-paper-shadow: #f2e7d2;
+  --manga-red: #c62835;
+  --manga-yellow: #f4c542;
+  position: relative;
+  isolation: isolate;
+  background-color: transparent !important;
+}
+
+.manga-world h1,
+.manga-world h2,
+.manga-world h3,
+.manga-world h4,
+.manga-world h5,
+.manga-world h6 {
+  font-family: 'Bangers', 'Space Grotesk', sans-serif !important;
+  font-weight: 400;
+  letter-spacing: 0.035em;
+}
+
+.manga-world [class*="text-indigo-"],
+.manga-world [class*="text-purple-"],
+.manga-world [class*="text-pink-"],
+.manga-world [class*="text-blue-"],
+.manga-world [class*="text-cyan-"],
+.manga-world [class*="text-rose-"],
+.manga-world [class*="text-sky-"] {
+  color: var(--manga-red) !important;
+}
+
+.manga-world [class*="bg-white"] {
+  background-color: rgb(255 250 240 / 94%) !important;
+}
+
+.manga-world [class*="bg-gray-50"],
+.manga-world [class*="bg-slate-50"],
+.manga-world [class*="bg-indigo-50"],
+.manga-world [class*="bg-purple-50"],
+.manga-world [class*="bg-pink-50"],
+.manga-world [class*="bg-blue-50"],
+.manga-world [class*="bg-rose-50"],
+.manga-world [class*="bg-cyan-50"] {
+  background-color: #f2e7d2 !important;
+}
+
+.manga-world [class*="from-indigo-"],
+.manga-world [class*="from-purple-"],
+.manga-world [class*="from-pink-"],
+.manga-world [class*="from-blue-"],
+.manga-world [class*="from-cyan-"],
+.manga-world [class*="from-rose-"],
+.manga-world [class*="from-sky-"],
+.manga-world [class*="from-yellow-"],
+.manga-world [class*="from-orange-"] {
+  --tw-gradient-from: var(--manga-red) !important;
+  --tw-gradient-to: var(--manga-yellow) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+.manga-world .surface,
+.manga-world .card,
+.manga-world .panel,
+.manga-world [class*="rounded-xl"][class*="border"],
+.manga-world [class*="rounded-2xl"][class*="border"],
+.manga-world [class*="rounded-3xl"][class*="border"],
+.manga-world [class*="rounded-[2rem]"][class*="border"] {
+  border: 2px solid var(--manga-ink) !important;
+  border-radius: 0.65rem !important;
+  box-shadow: 4px 4px 0 var(--manga-ink) !important;
+}
+
+.manga-world button[class*="bg-"],
+.manga-world a[class*="bg-gradient-to-"] {
+  border: 2px solid var(--manga-ink);
+  border-radius: 0.45rem;
+  box-shadow: 3px 3px 0 var(--manga-ink);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.manga-world button[class*="bg-"]:active,
+.manga-world a[class*="bg-gradient-to-"]:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--manga-ink);
+}
+
+.manga-world input,
+.manga-world textarea,
+.manga-world select {
+  border: 2px solid var(--manga-ink) !important;
+  border-radius: 0.4rem !important;
+  background-color: var(--manga-paper) !important;
+}
+
+.manga-world svg.lucide {
+  stroke-width: 2.25;
+  filter: drop-shadow(0.5px 0.5px 0 rgb(33 29 26 / 30%));
+}
+
+.manga-world nav {
+  background-color: rgb(255 250 240 / 96%) !important;
+  border-bottom: 2px solid var(--manga-ink) !important;
+  backdrop-filter: blur(12px);
+}
+
+.manga-world footer {
+  background-color: #211d1a !important;
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 12%) 0.8px, transparent 0.9px),
+    linear-gradient(135deg, #211d1a, #3a2024) !important;
+  background-size: 8px 8px, auto !important;
+  border-top: 3px solid var(--manga-ink);
+}
+
+.manga-world .manga-hero {
+  background-color: var(--manga-paper);
+  background-image:
+    radial-gradient(circle, rgb(33 29 26 / 10%) 0.8px, transparent 0.9px),
+    linear-gradient(135deg, #fffaf0, #f2e7d2);
+  background-size: 8px 8px, auto;
+  color: var(--manga-ink);
+}
+
+.manga-world .manga-private-background {
+  background-image:
+    radial-gradient(circle at top left, rgb(198 40 53 / 9%), transparent 28%),
+    radial-gradient(circle at top right, rgb(244 197 66 / 14%), transparent 34%),
+    radial-gradient(circle, rgb(33 29 26 / 6%) 0.8px, transparent 0.9px);
+  background-size: auto, auto, 9px 9px;
+}
+
+.manga-world .animate-blob {
+  display: none;
+}
+
+html.dark .manga-world [class*="bg-white"] {
+  background-color: rgb(38 39 42 / 96%) !important;
+}
+
+html.dark .manga-world [class*="bg-gray-50"],
+html.dark .manga-world [class*="bg-slate-50"],
+html.dark .manga-world [class*="bg-indigo-50"],
+html.dark .manga-world [class*="bg-purple-50"],
+html.dark .manga-world [class*="bg-pink-50"],
+html.dark .manga-world [class*="bg-blue-50"],
+html.dark .manga-world [class*="bg-rose-50"],
+html.dark .manga-world [class*="bg-cyan-50"] {
+  background-color: #303136 !important;
+}
+
+html.dark .manga-world .surface,
+html.dark .manga-world .card,
+html.dark .manga-world .panel,
+html.dark .manga-world [class*="rounded-xl"][class*="border"],
+html.dark .manga-world [class*="rounded-2xl"][class*="border"],
+html.dark .manga-world [class*="rounded-3xl"][class*="border"],
+html.dark .manga-world [class*="rounded-[2rem]"][class*="border"] {
+  --manga-ink: #090a0c;
+  background-color: #26272a !important;
+  color: #f5eedf;
+}
+
+html.dark .manga-world nav {
+  background-color: rgb(31 32 35 / 96%) !important;
+}
+
+html.dark .manga-world .manga-hero {
+  background-color: #202125;
+  background-image:
+    radial-gradient(circle, rgb(255 255 255 / 9%) 0.8px, transparent 0.9px),
+    linear-gradient(135deg, #202125, #342126);
+  color: #f5eedf;
+}
+
+html.dark .manga-world .manga-private-background {
+  background-image:
+    radial-gradient(circle at top left, rgb(198 40 53 / 12%), transparent 28%),
+    radial-gradient(circle at top right, rgb(244 197 66 / 8%), transparent 34%),
+    radial-gradient(circle, rgb(255 255 255 / 7%) 0.8px, transparent 0.9px);
+}
+
+html.dark .manga-world input,
+html.dark .manga-world textarea,
+html.dark .manga-world select {
+  background-color: #26272a !important;
+  color: #f5eedf;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .manga-world button[class*="bg-"],
+  .manga-world a[class*="bg-gradient-to-"] {
+    transition: none;
+  }
+}

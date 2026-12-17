@@ -7,7 +7,7 @@ const navItems = [
   { icon: Camera, label: 'Album Kegiatan', href: '/album-kegiatan' },
   { icon: Users2, label: 'Struktur Organisasi', href: '/struktur-organisasi' },
   { icon: MessageSquare, label: 'Forum', href: '/forum' },
-  { icon: Heart, label: 'Ruang Pribadi', href: '/ruang-pribadi' },
+  { icon: Heart, label: 'Spentuba Safevoice', href: '/ruang-pribadi' },
 ];
 
 export default function Sidebar() {
