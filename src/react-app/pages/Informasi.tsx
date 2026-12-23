@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
 import { apiUrl } from '@/react-app/lib/api';
+import { createShareUrl } from '@/react-app/lib/share';
 import Navbar from '../components/Navbar';
 
 type Announcement = {
@@ -82,12 +82,12 @@ export default function Informasi() {
                 <h2 className="mt-2 text-2xl font-bold">{announcement.title}</h2>
                 <p className="mt-3 font-medium text-slate-700 dark:text-slate-200">{announcement.summary}</p>
                 <p className="mt-4 whitespace-pre-wrap leading-relaxed text-slate-600 dark:text-slate-300">{announcement.content}</p>
-                <Link
-                  to={`/share/announcement/${announcement.id}`}
+                <a
+                  href={createShareUrl('announcement', announcement.id)}
                   className="mt-5 inline-flex font-semibold text-indigo-600 hover:text-indigo-700"
                 >
                   Bagikan informasi
-                </Link>
+                </a>
               </article>
             ))}
           </div>

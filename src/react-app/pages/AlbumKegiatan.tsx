@@ -3,6 +3,7 @@ import { ArrowLeft, CalendarDays, ChevronLeft, ChevronRight, Film, Heart, Image 
 import { Link } from 'react-router';
 import { useEffect, useState } from 'react';
 import { apiUrl } from '@/react-app/lib/api';
+import { createShareUrl } from '@/react-app/lib/share';
 
 type Album = {
   id: string | number;
@@ -227,7 +228,7 @@ export default function AlbumKegiatan() {
   };
 
   const handleShareAlbum = async (album: Album) => {
-    const shareUrl = `${window.location.origin}/share/album/${album.id}`;
+    const shareUrl = createShareUrl('album', album.id);
 
     try {
       if (navigator.share) {
