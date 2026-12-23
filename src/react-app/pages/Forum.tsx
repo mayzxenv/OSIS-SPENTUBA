@@ -73,6 +73,17 @@ export default function Forum() {
     fetchThreads();
   }, []);
 
+  useEffect(() => {
+    if (!window.location.hash || threads.length === 0) {
+      return;
+    }
+
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, [threads]);
+
   const filteredThreads = selectedCategory === 'all'
     ? threads
     : threads.filter((thread) => thread.category === selectedCategory);
@@ -398,7 +409,7 @@ export default function Forum() {
               const replyDraft = replyDrafts[thread.id] || { user_name: '', content: '' };
 
               return (
-                <article key={thread.id} className="overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_14px_45px_rgba(15,23,42,0.06)]">
+                <article id={`thread-${thread.id}`} key={thread.id} className="scroll-mt-24 overflow-hidden rounded-[2rem] border border-slate-200 bg-white shadow-[0_14px_45px_rgba(15,23,42,0.06)]">
                   <div className="p-5 sm:p-6">
                     <div className="flex gap-4">
                       <div className="flex h-12 w-12 flex-shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-slate-600">

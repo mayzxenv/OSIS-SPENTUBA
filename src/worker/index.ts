@@ -8,6 +8,7 @@ interface Env {
 }
 
 const DEFAULT_ADMIN_CODE = "OSIS2024";
+const PUBLIC_SITE_URL = "https://sispentuba.web.id";
 
 function parseStoredList(value: unknown): string[] {
   if (Array.isArray(value)) {
@@ -68,6 +69,56 @@ function normalizeReportCategory(value: unknown): string {
   const allowed = new Set(["teman_curhat", "laporan_pelanggaran", "laporan_bullying"]);
   const normalized = typeof value === "string" ? value.trim() : "";
   return allowed.has(normalized) ? normalized : "laporan_bullying";
+}
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+function compactDescription(value: unknown): string {
+  return typeof value === "string"
+    ? value.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim().slice(0, 280)
+    : "";
+}
+
+function parseDataUrlImage(value: string): { contentType: string; bytes: Uint8Array } | null {
+  const match = /^data:(image\/(?:jpeg|png|webp|gif));base64,([A-Za-z0-9+/]+={0,2})$/i.exec(value);
+  if (!match) {
+    return null;
+  }
+
+  try {
+    const binary = atob(match[2]);
+    return {
+      contentType: match[1].toLowerCase(),
+      bytes: Uint8Array.from(binary, (character) => character.charCodeAt(0)),
+    };
+  } catch {
+    return null;
+  }
+}
+
+function xmlEscape(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+function sitemapLastmod(value: unknown): string {
+  if (typeof value !== "string" || !value.trim()) {
+    return "";
+  }
+
+  const timestamp = new Date(value);
+  return Number.isNaN(timestamp.getTime()) ? "" : timestamp.toISOString();
 }
 
 const app = new Hono<{ Bindings: Env }>();
@@ -138,6 +189,313 @@ app.post("/api/admin/verify-code", async (c) => {
     return c.json({ success: true }, 200);
   }
   return c.json({ error: "Invalid admin code" }, 401);
+});
+
+app.get("/api/announcements", async (c) => {
+  const { results } = await c.env.DB.prepare(
+    "SELECT id, title, summary, content, published_at, created_at, updated_at FROM announcements ORDER BY published_at DESC"
+  ).all();
+
+  return c.json(results);
+});
+
+app.get("/api/announcements/:id", async (c) => {
+  const id = c.req.param("id");
+  const announcement = await c.env.DB.prepare(
+    "SELECT id, title, summary, content, published_at, created_at, updated_at FROM announcements WHERE id = ?"
+  ).bind(id).first();
+
+  if (!announcement) {
+    return c.json({ error: "Announcement not found" }, 404);
+  }
+
+  return c.json(announcement);
+});
+
+app.post("/api/announcements", async (c) => {
+  const adminCode = c.env.ADMIN_ACCESS_CODE?.trim() || DEFAULT_ADMIN_CODE;
+  const code = (c.req.query("admin_code") || c.req.header("X-Admin-Code") || "").toString().trim();
+
+  if (code !== adminCode) {
+    return c.json({ error: "Invalid admin code" }, 401);
+  }
+
+  const body = await c.req.json<{ title?: string; summary?: string; content?: string }>();
+  const title = body.title?.trim() || "";
+  const content = body.content?.trim() || "";
+  const summary = body.summary?.trim() || compactDescription(content);
+
+  if (!title || !content || title.length > 160 || summary.length > 300 || content.length > 10000) {
+    return c.json({ error: "Title, summary, or content is invalid" }, 400);
+  }
+
+  const result = await c.env.DB.prepare(
+    `INSERT INTO announcements (title, summary, content)
+     VALUES (?, ?, ?)`
+  ).bind(title, summary, content).run();
+
+  const announcement = await c.env.DB.prepare(
+    "SELECT id, title, summary, content, published_at, created_at, updated_at FROM announcements WHERE id = ?"
+  ).bind(result.meta.last_row_id).first();
+
+  return c.json({ success: true, announcement }, 201);
+});
+
+app.patch("/api/announcements/:id", async (c) => {
+  const adminCode = c.env.ADMIN_ACCESS_CODE?.trim() || DEFAULT_ADMIN_CODE;
+  const code = (c.req.query("admin_code") || c.req.header("X-Admin-Code") || "").toString().trim();
+
+  if (code !== adminCode) {
+    return c.json({ error: "Invalid admin code" }, 401);
+  }
+
+  const id = c.req.param("id");
+  const body = await c.req.json<{ title?: string; summary?: string; content?: string }>();
+  const title = body.title?.trim() || "";
+  const content = body.content?.trim() || "";
+  const summary = body.summary?.trim() || compactDescription(content);
+
+  if (!title || !content || title.length > 160 || summary.length > 300 || content.length > 10000) {
+    return c.json({ error: "Title, summary, or content is invalid" }, 400);
+  }
+
+  const result = await c.env.DB.prepare(
+    `UPDATE announcements
+     SET title = ?, summary = ?, content = ?, updated_at = CURRENT_TIMESTAMP
+     WHERE id = ?`
+  ).bind(title, summary, content, id).run();
+
+  if (!result.meta.changes) {
+    return c.json({ error: "Announcement not found" }, 404);
+  }
+
+  const announcement = await c.env.DB.prepare(
+    "SELECT id, title, summary, content, published_at, created_at, updated_at FROM announcements WHERE id = ?"
+  ).bind(id).first();
+
+  return c.json({ success: true, announcement });
+});
+
+app.delete("/api/announcements/:id", async (c) => {
+  const adminCode = c.env.ADMIN_ACCESS_CODE?.trim() || DEFAULT_ADMIN_CODE;
+  const code = (c.req.query("admin_code") || c.req.header("X-Admin-Code") || "").toString().trim();
+
+  if (code !== adminCode) {
+    return c.json({ error: "Invalid admin code" }, 401);
+  }
+
+  const result = await c.env.DB.prepare("DELETE FROM announcements WHERE id = ?").bind(c.req.param("id")).run();
+  if (!result.meta.changes) {
+    return c.json({ error: "Announcement not found" }, 404);
+  }
+
+  return c.json({ success: true });
+});
+
+app.get("/api/albums/:id/photos/:index", async (c) => {
+  const id = c.req.param("id");
+  const index = Number(c.req.param("index"));
+  if (!/^\d+$/.test(id) || !Number.isSafeInteger(index) || index < 0) {
+    return c.notFound();
+  }
+
+  const album = await c.env.DB.prepare(
+    `SELECT photos_json, expires_at FROM albums
+     WHERE id = ? AND (expires_at IS NULL OR datetime(expires_at) > datetime('now'))`
+  ).bind(id).first();
+
+  if (!album) {
+    return c.notFound();
+  }
+
+  const photo = parseStoredList(album.photos_json)[index];
+  if (!photo) {
+    return c.notFound();
+  }
+
+  if (/^https?:\/\//i.test(photo)) {
+    return c.redirect(photo, 302);
+  }
+
+  const image = parseDataUrlImage(photo);
+  if (!image) {
+    return c.notFound();
+  }
+
+  return new Response(image.bytes, {
+    headers: {
+      "Cache-Control": "public, max-age=300",
+      "Content-Type": image.contentType,
+      "X-Content-Type-Options": "nosniff",
+    },
+  });
+});
+
+app.get("/api/share/:type/:id", async (c) => {
+  const type = c.req.param("type");
+  const id = c.req.param("id");
+  if (!/^\d+$/.test(id)) {
+    return c.notFound();
+  }
+
+  let title = "";
+  let description = "";
+  let content = "";
+  let imageUrl = `${PUBLIC_SITE_URL}/Dark%20Blue%20Black%20Circle%20Modern%20Class%20Logo%20-%201.png`;
+  let hasImage = false;
+  let targetPath = "/";
+
+  if (type === "album") {
+    const album = await c.env.DB.prepare(
+      `SELECT title, date, location, description, photos_json, expires_at FROM albums
+       WHERE id = ? AND (expires_at IS NULL OR datetime(expires_at) > datetime('now'))`
+    ).bind(id).first();
+    if (!album) return c.notFound();
+
+    title = album.title || "Album kegiatan OSIS";
+    content = album.description || "";
+    description = compactDescription(`${album.description || ""} ${album.date || ""} ${album.location || ""}`);
+    if (parseStoredList(album.photos_json).length > 0) {
+      imageUrl = `${PUBLIC_SITE_URL}/api/albums/${id}/photos/0`;
+      hasImage = true;
+    }
+    targetPath = `/album-kegiatan#album-${id}`;
+  } else if (type === "announcement") {
+    const announcement = await c.env.DB.prepare(
+      "SELECT title, summary, content FROM announcements WHERE id = ?"
+    ).bind(id).first();
+    if (!announcement) return c.notFound();
+
+    title = announcement.title || "Informasi OSIS";
+    content = announcement.content || "";
+    description = compactDescription(announcement.summary || announcement.content);
+    targetPath = `/informasi#info-${id}`;
+  } else if (type === "forum") {
+    const thread = await c.env.DB.prepare(
+      "SELECT title, content FROM forum_threads WHERE id = ?"
+    ).bind(id).first();
+    if (!thread) return c.notFound();
+
+    title = thread.title || "Diskusi forum OSIS";
+    content = thread.content || "";
+    description = compactDescription(thread.content);
+    targetPath = `/forum#thread-${id}`;
+  } else if (type === "idea") {
+    const idea = await c.env.DB.prepare(
+      "SELECT title, description FROM ideas WHERE id = ?"
+    ).bind(id).first();
+    if (!idea) return c.notFound();
+
+    title = idea.title || "Ide siswa";
+    content = idea.description || "";
+    description = compactDescription(idea.description);
+    targetPath = `/bank-ide#idea-${id}`;
+  } else if (type === "appreciation") {
+    const appreciation = await c.env.DB.prepare(
+      "SELECT to_name, message, is_anonymous FROM appreciations WHERE id = ?"
+    ).bind(id).first();
+    if (!appreciation) return c.notFound();
+
+    title = `Apresiasi untuk ${appreciation.to_name || "teman"}`;
+    content = appreciation.message || "";
+    description = compactDescription(appreciation.message);
+    targetPath = `/apresiasi#apresiasi-${id}`;
+  } else {
+    return c.notFound();
+  }
+
+  const canonicalUrl = `${PUBLIC_SITE_URL}/share/${type}/${id}`;
+  const targetUrl = `${PUBLIC_SITE_URL}${targetPath}`;
+  const safeTitle = escapeHtml(title);
+  const safeDescription = escapeHtml(description);
+  const safeContent = escapeHtml(content.slice(0, 12000));
+  const safeImageUrl = escapeHtml(imageUrl);
+  const safeCanonicalUrl = escapeHtml(canonicalUrl);
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": type === "announcement" ? "NewsArticle" : "Article",
+    headline: title,
+    description,
+    image: imageUrl,
+    url: canonicalUrl,
+    articleBody: content.slice(0, 12000),
+    publisher: { "@type": "Organization", name: "OSIS SMPN 7 Bangkalan" },
+  }).replace(/</g, "\\u003c");
+
+  c.header("Cache-Control", "public, max-age=300");
+  return c.html(`<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>${safeTitle} | OSIS Spentuba</title>
+    <meta name="description" content="${safeDescription}">
+    <link rel="canonical" href="${safeCanonicalUrl}">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="${safeTitle}">
+    <meta property="og:description" content="${safeDescription}">
+    <meta property="og:image" content="${safeImageUrl}">
+    <meta property="og:url" content="${safeCanonicalUrl}">
+    <meta property="og:site_name" content="OSIS Spentuba">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${safeTitle}">
+    <meta name="twitter:description" content="${safeDescription}">
+    <meta name="twitter:image" content="${safeImageUrl}">
+    <script type="application/ld+json">${jsonLd}</script>
+  </head>
+  <body>
+    <main>
+      <h1>${safeTitle}</h1>
+      ${hasImage
+        ? `<img src="${safeImageUrl}" alt="${safeTitle}" style="max-width:100%;height:auto">`
+        : ""}
+      <p style="white-space:pre-wrap">${safeContent || safeDescription}</p>
+      <a href="${escapeHtml(targetUrl)}">Buka konten di OSIS Spentuba</a>
+    </main>
+    <script>window.location.replace(${JSON.stringify(targetUrl)});</script>
+  </body>
+</html>`);
+});
+
+app.get("/api/sitemap.xml", async (c) => {
+  const [albums, announcements, forumThreads, ideas, appreciations] = await Promise.all([
+    c.env.DB.prepare(
+      "SELECT id, updated_at FROM albums WHERE expires_at IS NULL OR datetime(expires_at) > datetime('now')"
+    ).all(),
+    c.env.DB.prepare("SELECT id, updated_at FROM announcements").all(),
+    c.env.DB.prepare("SELECT id, updated_at FROM forum_threads").all(),
+    c.env.DB.prepare("SELECT id, updated_at FROM ideas").all(),
+    c.env.DB.prepare("SELECT id, updated_at FROM appreciations").all(),
+  ]);
+
+  const entries: Array<{ url: string; lastmod: string }> = [];
+  const addEntries = (type: string, rows: Array<{ id: number; updated_at?: string | null }> = []) => {
+    rows.forEach((row) => {
+      const lastmod = sitemapLastmod(row.updated_at);
+      entries.push({
+        url: `${PUBLIC_SITE_URL}/share/${type}/${row.id}`,
+        lastmod,
+      });
+    });
+  };
+
+  addEntries("album", albums.results || []);
+  addEntries("announcement", announcements.results || []);
+  addEntries("forum", forumThreads.results || []);
+  addEntries("idea", ideas.results || []);
+  addEntries("appreciation", appreciations.results || []);
+
+  const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${entries.map((entry) => `  <url>
+    <loc>${xmlEscape(entry.url)}</loc>${entry.lastmod ? `\n    <lastmod>${entry.lastmod}</lastmod>` : ""}
+  </url>`).join("\n")}
+</urlset>`;
+
+  return c.body(xml, 200, {
+    "Cache-Control": "public, max-age=300",
+    "Content-Type": "application/xml; charset=utf-8",
+  });
 });
 
 // Appreciations endpoints

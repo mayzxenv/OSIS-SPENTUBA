@@ -66,6 +66,17 @@ export default function Apresiasi() {
     fetchData();
   }, []);
 
+  useEffect(() => {
+    if (loading || !window.location.hash) {
+      return;
+    }
+
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, [appreciations, loading]);
+
   const fetchData = async () => {
     try {
       const [apprRes, leaderRes] = await Promise.all([
@@ -286,8 +297,8 @@ export default function Apresiasi() {
                 <p className="text-gray-500 dark:text-slate-400 py-8">Belum ada apresiasi. Jadilah yang pertama! 💝</p>
               ) : (
                 <div className="space-y-4">
-                  {appreciations.slice(0, 10).map((appreciation) => (
-                    <div key={appreciation.id} className="p-4 bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-slate-800 dark:to-slate-800 rounded-lg border border-indigo-100 dark:border-slate-700">
+                  {appreciations.map((appreciation) => (
+                    <div id={`apresiasi-${appreciation.id}`} key={appreciation.id} className="scroll-mt-24 p-4 bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-slate-800 dark:to-slate-800 rounded-lg border border-indigo-100 dark:border-slate-700">
                       <div className="flex items-start justify-between mb-2">
                         <div>
                           <p className="font-semibold text-gray-800 dark:text-slate-100">

@@ -7,6 +7,7 @@ import Apresiasi from "@/react-app/pages/Apresiasi";
 import BankIde from "@/react-app/pages/BankIde";
 import Forum from "@/react-app/pages/Forum";
 import AdminPanel from "@/react-app/pages/AdminPanel";
+import Informasi from "@/react-app/pages/Informasi";
 import RuangPribadi from "@/react-app/pages/RuangPribadi";
 import Contact from "@/react-app/pages/Contact";
 import {
@@ -129,6 +130,7 @@ export default function App() {
             <Route path="/bank-ide" element={<BankIde />} />
             <Route path="/forum" element={<Forum />} />
             <Route path="/admin" element={<AdminPanel />} />
+            <Route path="/informasi" element={<Informasi />} />
             <Route path="/ruang-pribadi" element={<RuangPribadi />} />
             <Route path="/panduan" element={<PanduanPenggunaan />} />
             <Route path="/faq" element={<FAQ />} />

@@ -15,6 +15,12 @@ npm run build
 vercel deploy --prod
 ```
 
+Apply new D1 migrations before deploying the Worker:
+```
+npx wrangler d1 migrations apply osis-connect-v3 --remote
+npx wrangler deploy
+```
+
 For Vercel deployments, set this environment variable to your site's origin so API
 requests go through the same-origin rewrite in `vercel.json`:
 ```
@@ -32,4 +38,5 @@ open your site once with query param below, then refresh normally.
 https://YOUR-DOMAIN/?api_base_url=https://YOUR-CLOUDFLARE-WORKER-URL
 ```
 
-The project includes `vercel.json` to run the build and route SPA requests to `index.html`.
+The project includes `vercel.json` to route API and share-preview requests to the Worker
+and SPA requests to `index.html`.

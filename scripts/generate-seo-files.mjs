@@ -41,6 +41,7 @@ if (!baseUrl) {
 const routes = [
   { path: "/", changefreq: "daily", priority: "1.0" },
   { path: "/album-kegiatan", changefreq: "weekly", priority: "0.9" },
+  { path: "/informasi", changefreq: "daily", priority: "0.8" },
   { path: "/struktur-organisasi", changefreq: "weekly", priority: "0.9" },
   { path: "/apresiasi", changefreq: "weekly", priority: "0.8" },
   { path: "/bank-ide", changefreq: "weekly", priority: "0.8" },
@@ -55,7 +56,7 @@ const routes = [
 const publicDir = resolve(process.cwd(), "public");
 mkdirSync(publicDir, { recursive: true });
 
-const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}/sitemap.xml\n`;
+const robotsTxt = `User-agent: *\nAllow: /\n\nSitemap: ${baseUrl}/sitemap.xml\nSitemap: ${baseUrl}/api/sitemap.xml\n`;
 
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${routes
   .map(

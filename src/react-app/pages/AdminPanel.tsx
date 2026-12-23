@@ -1,8 +1,9 @@
 import Navbar from '../components/Navbar';
-import { ArrowLeft, Shield, BarChart3, MessageSquare, Heart, Lightbulb, AlertCircle, ImagePlus, Trash2, Edit2, Film } from 'lucide-react';
+import { ArrowLeft, Shield, BarChart3, MessageSquare, Heart, Lightbulb, AlertCircle, ImagePlus, Trash2, Edit2, Film, Newspaper } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useEffect, useRef, useState } from 'react';
 import { apiUrl } from '@/react-app/lib/api';
+import AdminAnnouncements from './AdminAnnouncements';
 
 type AlbumFormState = {
   title: string;
@@ -808,6 +809,7 @@ export default function AdminPanel() {
           {[
             { id: 'dashboard', label: '📊 Dashboard', icon: BarChart3 },
             { id: 'album', label: '🖼️ Album Kegiatan', icon: ImagePlus },
+            { id: 'announcements', label: '📰 Informasi', icon: Newspaper },
             { id: 'struktur', label: '👥 Pengurus OSIS', icon: Lightbulb },
             { id: 'appreciations', label: '💝 Apresiasi', icon: Heart },
             { id: 'ideas', label: '💡 Bank Ide', icon: Lightbulb },
@@ -1216,6 +1218,8 @@ export default function AdminPanel() {
             )}
           </div>
         )}
+
+        {activeTab === 'announcements' && <AdminAnnouncements adminCode={adminCode} />}
 
         {/* Struktur/Pengurus Tab */}
         {activeTab === 'struktur' && (

@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://sispentuba.web.id/sitemap.xml
+Sitemap: https://sispentuba.web.id/api/sitemap.xml

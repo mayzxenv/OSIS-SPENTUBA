@@ -6,6 +6,7 @@ import {
   Heart,
   MessageSquare,
   Moon,
+  Newspaper,
   Shield,
   Sparkles,
   Sun,
@@ -18,6 +19,7 @@ import { useTheme } from '@/react-app/theme';
 const navItems = [
   { icon: Sparkles, label: 'Apresiasi', mobileLabel: 'Apresiasi', href: '/apresiasi' },
   { icon: Camera, label: 'Album Kegiatan', mobileLabel: 'Album', href: '/album-kegiatan' },
+  { icon: Newspaper, label: 'Informasi', mobileLabel: 'Info', href: '/informasi' },
   { icon: Users2, label: 'Struktur Organisasi', mobileLabel: 'Struktur', href: '/struktur-organisasi' },
   { icon: MessageSquare, label: 'Forum', mobileLabel: 'Forum', href: '/forum' },
   { icon: Heart, label: 'Ruang Pribadi', mobileLabel: 'Pribadi', href: '/ruang-pribadi' },

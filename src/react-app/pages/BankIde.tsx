@@ -62,6 +62,17 @@ export default function BankIde() {
     fetchIdeas();
   }, []);
 
+  useEffect(() => {
+    if (!window.location.hash || ideas.length === 0) {
+      return;
+    }
+
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, [ideas]);
+
   const handleIdeaSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmissionMessage('');
@@ -314,8 +325,9 @@ export default function BankIde() {
               const statusInfo = statusColors[idea.status as keyof typeof statusColors] || statusColors.dipertimbangkan;
               return (
                 <div
+                  id={`idea-${idea.id}`}
                   key={idea.id}
-                  className="bg-white dark:bg-slate-900 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-slate-700 overflow-hidden"
+                  className="scroll-mt-24 bg-white dark:bg-slate-900 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 border border-gray-200 dark:border-slate-700 overflow-hidden"
                 >
                   <div className="p-6">
                     <div className="flex items-start justify-between mb-4">

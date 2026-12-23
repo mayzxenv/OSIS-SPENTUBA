@@ -147,6 +147,17 @@ export default function AlbumKegiatan() {
     return () => clearInterval(interval);
   }, [albums]);
 
+  useEffect(() => {
+    if (loading || !window.location.hash) {
+      return;
+    }
+
+    const targetId = decodeURIComponent(window.location.hash.slice(1));
+    requestAnimationFrame(() => {
+      document.getElementById(targetId)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, [albums, loading]);
+
   const syncAlbumState = (albumId: string | number, nextAlbum: Partial<Album>) => {
     setAlbums((prev) => prev.map((album) => (String(album.id) === String(albumId) ? { ...album, ...nextAlbum } : album)));
   };
@@ -216,7 +227,7 @@ export default function AlbumKegiatan() {
   };
 
   const handleShareAlbum = async (album: Album) => {
-    const shareUrl = `${window.location.origin}${window.location.pathname}#album-${album.id}`;
+    const shareUrl = `${window.location.origin}/share/album/${album.id}`;
 
     try {
       if (navigator.share) {
