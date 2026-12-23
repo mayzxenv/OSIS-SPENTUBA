@@ -15,9 +15,10 @@ npm run build
 vercel deploy --prod
 ```
 
-Set this environment variable in Vercel so frontend can reach the API backend:
+For Vercel deployments, set this environment variable to your site's origin so API
+requests go through the same-origin rewrite in `vercel.json`:
 ```
-VITE_API_BASE_URL=https://YOUR-CLOUDFLARE-WORKER-URL
+VITE_API_BASE_URL=https://YOUR-DOMAIN
 ```
 
 Set your production domain for automatic SEO files (`public/robots.txt` and `public/sitemap.xml`) during build:
